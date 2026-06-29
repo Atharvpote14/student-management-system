@@ -137,9 +137,10 @@
                     </li>
                     
                     <!-- Quick Add Student Button -->
-                    <li class="nav-item d-none d-lg-block">
-                        <a class="btn btn-light btn-sm rounded-pill px-3 fw-medium" href="addstudent.html">
-                            <i class="bi bi-plus-lg me-1"></i> Add Student
+                    <li class="nav-item">
+                        <a href="addstudent.html" class="btn btn-primary btn-sm ms-2">
+                            <i class="bi bi-person-plus-fill me-1"></i>
+                            <span class="d-none d-sm-inline">Add Student</span>
                         </a>
                     </li>
                 </ul>
@@ -238,34 +239,87 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-4 mt-auto" role="contentinfo">
+    <footer class="footer py-5" role="contentinfo">
         <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5 class="fw-bold"><i class="bi bi-mortarboard-fill me-2"></i>Student Management System</h5>
-                    <p class="text-muted small">A simple and efficient system to manage student records and attendance.</p>
+            <div class="row g-4">
+                <!-- Brand & Description -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard-fill me-2"></i>Student Management System</h5>
+                        <p class="small">A comprehensive platform for managing student records, tracking attendance, and generating insightful reports. Built with modern web technologies for educational institutions.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Twitter" title="Follow us on Twitter"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" aria-label="Facebook" title="Follow us on Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="LinkedIn" title="Connect on LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" aria-label="GitHub" title="View on GitHub"><i class="bi bi-github"></i></a>
+                            <a href="#" aria-label="YouTube" title="Subscribe on YouTube"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-3">
-                    <h6 class="fw-bold">Quick Links</h6>
-                    <ul class="list-unstyled small">
-                        <li><a href="index.html" class="text-muted text-decoration-none">Dashboard</a></li>
-                        <li><a href="students.html" class="text-muted text-decoration-none">Students</a></li>
-                        <li><a href="attendance.html" class="text-muted text-decoration-none">Attendance</a></li>
-                        <li><a href="about-us.html" class="text-muted text-decoration-none">About Us</a></li>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="bi bi-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Students</a></li>
+                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Attendance</a></li>
+                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Reports</a></li>
+                        <li><a href="about-us.html"><i class="bi bi-chevron-right"></i> About Us</a></li>
+                        <li><a href="contact-us.html"><i class="bi bi-chevron-right"></i> Contact</a></li>
+                        <li><a href="faq.html"><i class="bi bi-chevron-right"></i> FAQ</a></li>
                     </ul>
                 </div>
-                <div class="col-md-3">
-                    <h6 class="fw-bold">Contact</h6>
-                    <ul class="list-unstyled small">
-                        <li><a href="mailto:info@sms.edu" class="text-muted text-decoration-none">info@sms.edu</a></li>
-                        <li><a href="tel:+1234567890" class="text-muted text-decoration-none">+1 234 567 890</a></li>
-                        <li>123 Education St, City</li>
+                
+                <!-- Features -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h6 class="fw-bold mb-3">Features</h6>
+                    <ul class="footer-links">
+                        <li><a href="addstudent.html"><i class="bi bi-chevron-right"></i> Add Students</a></li>
+                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Student Directory</a></li>
+                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Mark Attendance</a></li>
+                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Generate Reports</a></li>
+                        <li><a href="settings.html"><i class="bi bi-chevron-right"></i> Settings</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact & Newsletter -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="bi bi-envelope-fill"></i>
+                            <a href="mailto:info@sms.edu">info@sms.edu</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone-fill"></i>
+                            <a href="tel:+1234567890">+1 234 567 890</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>123 Education St, City, State 12345</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-fill"></i>
+                            <span>Mon-Fri: 8:00 AM - 6:00 PM</span>
+                        </li>
                     </ul>
                 </div>
             </div>
-            <hr class="bg-secondary">
-            <div class="text-center small text-muted">
-                &copy; 2024 Student Management System. All rights reserved.
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">&copy; <span id="currentYear">2024</span> Student Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#cookieModal">Cookie Policy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#accessibilityModal">Accessibility</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </footer>

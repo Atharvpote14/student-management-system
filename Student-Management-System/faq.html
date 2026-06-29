@@ -15,7 +15,7 @@
 </head>
 <body>
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" aria-label="Main navigation">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" aria-label="Main navigation" id="mainNavbar">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" href="index.html">
                 <i class="bi bi-mortarboard-fill me-2"></i>Student Management System
@@ -24,31 +24,120 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html">Dashboard</a>
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                        </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="students.html">Students</a>
+                        <a class="nav-link" href="students.html">
+                            <i class="bi bi-people-fill me-1"></i>Students
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="attendanceDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-calendar-check-fill me-1"></i>Attendance
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="attendanceDropdown">
+                            <li><a class="dropdown-item" href="attendance.html"><i class="bi bi-pencil-square me-2"></i>Mark Attendance</a></li>
+                            <li><a class="dropdown-item" href="attendance-report.html"><i class="bi bi-graph-up me-2"></i>Attendance Reports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="attendance.html#settings"><i class="bi bi-gear me-2"></i>Attendance Settings</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-file-earmark-bar-graph-fill me-1"></i>Reports
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+                            <li><a class="dropdown-item" href="attendance-report.html"><i class="bi bi-calendar-check me-2"></i>Attendance Report</a></li>
+                            <li><a class="dropdown-item" href="students.html?export=students"><i class="bi bi-people me-2"></i>Student List Export</a></li>
+                            <li><a class="dropdown-item" href="attendance.html?export=attendance"><i class="bi bi-calendar me-2"></i>Attendance Export</a></li>
+                        </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="attendance.html">Attendance</a>
+                        <a class="nav-link" href="about-us.html">
+                            <i class="bi bi-info-circle-fill me-1"></i>About
+                        </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="attendance-report.html">Reports</a>
+                        <a class="nav-link" href="contact-us.html">
+                            <i class="bi bi-envelope-fill me-1"></i>Contact
+                        </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="about-us.html">About</a>
+                        <a class="nav-link active" aria-current="page" href="faq.html">
+                            <i class="bi bi-question-circle-fill me-1"></i>FAQ
+                        </a>
                     </li>
+                </ul>
+                
+                <!-- Search Form -->
+                <form class="d-flex navbar-search me-3 me-lg-4" role="search" aria-label="Search">
+                    <i class="bi bi-search search-icon"></i>
+                    <input class="form-control" type="search" placeholder="Search students, courses..." aria-label="Search" id="navbarSearch">
+                </form>
+                
+                <!-- Right side items -->
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <!-- Theme Toggle -->
                     <li class="nav-item">
-                        <a class="nav-link" href="contact-us.html">Contact</a>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                            <i class="bi bi-moon-fill" id="themeIcon"></i>
+                        </button>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="faq.html">FAQ</a>
+                    
+                    <!-- Settings/Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user-avatar bg-light text-primary d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <span class="d-none d-md-inline fw-medium">Profile</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end user-menu" aria-labelledby="userDropdown">
+                            <li>
+                                <div class="user-header d-flex align-items-center gap-3">
+                                    <div class="user-avatar">
+                                        <i class="bi bi-person-fill fs-4"></i>
+                                    </div>
+                                    <div class="user-info">
+                                        <h6 class="mb-0">Administrator</h6>
+                                        <small>admin@sms.edu</small>
+                                    </div>
+                                </div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="settings.html">
+                                    <i class="bi bi-gear-fill"></i> Settings
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="contact-us.html#profile">
+                                    <i class="bi bi-person-lines-fill"></i> Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="faq.html">
+                                    <i class="bi bi-question-circle"></i> Help & Support
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                                </a>
+                            </li>
+                        </ul>
                     </li>
+                    
+                    <!-- Quick Add Student Button -->
                     <li class="nav-item">
-                        <a class="nav-link" href="settings.html">
-                            <i class="bi bi-gear-fill"></i>
+                        <a href="addstudent.html" class="btn btn-primary btn-sm ms-2">
+                            <i class="bi bi-person-plus-fill me-1"></i>
+                            <span class="d-none d-sm-inline">Add Student</span>
                         </a>
                     </li>
                 </ul>
@@ -321,34 +410,87 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-4 mt-auto" role="contentinfo">
+    <footer class="footer py-5" role="contentinfo">
         <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5 class="fw-bold"><i class="bi bi-mortarboard-fill me-2"></i>Student Management System</h5>
-                    <p class="text-muted small">A simple and efficient system to manage student records and attendance.</p>
+            <div class="row g-4">
+                <!-- Brand & Description -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard-fill me-2"></i>Student Management System</h5>
+                        <p class="small">A comprehensive platform for managing student records, tracking attendance, and generating insightful reports. Built with modern web technologies for educational institutions.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Twitter" title="Follow us on Twitter"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" aria-label="Facebook" title="Follow us on Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="LinkedIn" title="Connect on LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" aria-label="GitHub" title="View on GitHub"><i class="bi bi-github"></i></a>
+                            <a href="#" aria-label="YouTube" title="Subscribe on YouTube"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-3">
-                    <h6 class="fw-bold">Quick Links</h6>
-                    <ul class="list-unstyled small">
-                        <li><a href="index.html" class="text-muted text-decoration-none">Dashboard</a></li>
-                        <li><a href="students.html" class="text-muted text-decoration-none">Students</a></li>
-                        <li><a href="attendance.html" class="text-muted text-decoration-none">Attendance</a></li>
-                        <li><a href="about-us.html" class="text-muted text-decoration-none">About Us</a></li>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="bi bi-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Students</a></li>
+                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Attendance</a></li>
+                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Reports</a></li>
+                        <li><a href="about-us.html"><i class="bi bi-chevron-right"></i> About Us</a></li>
+                        <li><a href="contact-us.html"><i class="bi bi-chevron-right"></i> Contact</a></li>
+                        <li><a href="faq.html"><i class="bi bi-chevron-right"></i> FAQ</a></li>
                     </ul>
                 </div>
-                <div class="col-md-3">
-                    <h6 class="fw-bold">Contact</h6>
-                    <ul class="list-unstyled small">
-                        <li><a href="mailto:info@sms.edu" class="text-muted text-decoration-none">info@sms.edu</a></li>
-                        <li><a href="tel:+1234567890" class="text-muted text-decoration-none">+1 234 567 890</a></li>
-                        <li>123 Education St, City</li>
+                
+                <!-- Features -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h6 class="fw-bold mb-3">Features</h6>
+                    <ul class="footer-links">
+                        <li><a href="addstudent.html"><i class="bi bi-chevron-right"></i> Add Students</a></li>
+                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Student Directory</a></li>
+                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Mark Attendance</a></li>
+                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Generate Reports</a></li>
+                        <li><a href="settings.html"><i class="bi bi-chevron-right"></i> Settings</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact & Newsletter -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="bi bi-envelope-fill"></i>
+                            <a href="mailto:info@sms.edu">info@sms.edu</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone-fill"></i>
+                            <a href="tel:+1234567890">+1 234 567 890</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>123 Education St, City, State 12345</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-fill"></i>
+                            <span>Mon-Fri: 8:00 AM - 6:00 PM</span>
+                        </li>
                     </ul>
                 </div>
             </div>
-            <hr class="bg-secondary">
-            <div class="text-center small text-muted">
-                &copy; 2024 Student Management System. All rights reserved.
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">&copy; <span id="currentYear">2024</span> Student Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#cookieModal">Cookie Policy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#accessibilityModal">Accessibility</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </footer>
