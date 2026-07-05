@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Management System - Add New Student">
+    <title>Add Student - Student Management System</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/students.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" aria-label="Main navigation" id="mainNavbar">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-mortarboard-fill me-2"></i>Student Management System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="students.html">
+                            <i class="bi bi-people-fill me-1"></i>Students
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="attendanceDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-calendar-check-fill me-1"></i>Attendance
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="attendanceDropdown">
+                            <li><a class="dropdown-item" href="attendance.html"><i class="bi bi-pencil-square me-2"></i>Mark Attendance</a></li>
+                            <li><a class="dropdown-item" href="attendance-report.html"><i class="bi bi-graph-up me-2"></i>Attendance Reports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="attendance.html#settings"><i class="bi bi-gear me-2"></i>Attendance Settings</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-file-earmark-bar-graph-fill me-1"></i>Reports
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+                            <li><a class="dropdown-item" href="attendance-report.html"><i class="bi bi-calendar-check me-2"></i>Attendance Report</a></li>
+                            <li><a class="dropdown-item" href="students.html?export=students"><i class="bi bi-people me-2"></i>Student List Export</a></li>
+                            <li><a class="dropdown-item" href="attendance.html?export=attendance"><i class="bi bi-calendar me-2"></i>Attendance Export</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about-us.html">
+                            <i class="bi bi-info-circle-fill me-1"></i>About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact-us.html">
+                            <i class="bi bi-envelope-fill me-1"></i>Contact
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">
+                            <i class="bi bi-question-circle-fill me-1"></i>FAQ
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Search Form -->
+                <form class="d-flex navbar-search me-3 me-lg-4" role="search" aria-label="Search">
+                    <i class="bi bi-search search-icon"></i>
+                    <input class="form-control" type="search" placeholder="Search students, courses..." aria-label="Search" id="navbarSearch">
+                </form>
+                
+                <!-- Right side items -->
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <!-- Theme Toggle -->
+                    <li class="nav-item">
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                            <i class="bi bi-moon-fill" id="themeIcon"></i>
+                        </button>
+                    </li>
+                    
+                    <!-- Settings/Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user-avatar bg-light text-primary d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <span class="d-none d-md-inline fw-medium">Profile</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end user-menu" aria-labelledby="userDropdown">
+                            <li>
+                                <div class="user-header d-flex align-items-center gap-3">
+                                    <div class="user-avatar">
+                                        <i class="bi bi-person-fill fs-4"></i>
+                                    </div>
+                                    <div class="user-info">
+                                        <h6 class="mb-0">Administrator</h6>
+                                        <small>admin@sms.edu</small>
+                                    </div>
+                                </div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="settings.html">
+                                    <i class="bi bi-gear-fill"></i> Settings
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="contact-us.html#profile">
+                                    <i class="bi bi-person-lines-fill"></i> Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="faq.html">
+                                    <i class="bi bi-question-circle"></i> Help & Support
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Quick Add Student Button -->
+                    <li class="nav-item">
+                        <a href="addstudent.html" class="btn btn-primary btn-sm ms-2">
+                            <i class="bi bi-person-plus-fill me-1"></i>
+                            <span class="d-none d-sm-inline">Add Student</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-5">
+        <!-- Page Header -->
+        <section class="bg-light py-4" aria-labelledby="page-heading">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h1 id="page-heading" class="h2 fw-bold mb-1">Add New Student</h1>
+                        <p class="text-muted mb-0">Fill in the details below to register a new student</p>
+                    </div>
+                    <a href="students.html" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Students
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Student Form -->
+        <section class="py-5" aria-labelledby="form-heading">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h2 id="form-heading" class="h4 mb-0"><i class="bi bi-person-plus-fill me-2"></i>Student Information</h2>
+                            </div>
+                            <div class="card-body p-4">
+                                <form id="studentForm" novalidate>
+                                    <!-- Personal Information -->
+                                    <h5 class="mb-3 text-primary"><i class="bi bi-person-fill me-2"></i>Personal Information</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <label for="name" class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="name" name="name" required aria-required="true" placeholder="Enter full name">
+                                            <div class="invalid-feedback">Please enter the student's full name.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="rollNumber" class="form-label fw-bold">Roll Number <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="rollNumber" name="rollNumber" required aria-required="true" placeholder="Enter roll number">
+                                            <div class="invalid-feedback">Please enter the roll number.</div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="age" class="form-label fw-bold">Age <span class="text-danger">*</span></label>
+                                            <input type="number" class="form-control" id="age" name="age" required aria-required="true" min="15" max="100" placeholder="Enter age">
+                                            <div class="invalid-feedback">Please enter a valid age (15-100).</div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="gender" class="form-label fw-bold">Gender <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="gender" name="gender" required aria-required="true">
+                                                <option value="" selected disabled>Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <div class="invalid-feedback">Please select gender.</div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="dateOfBirth" class="form-label fw-bold">Date of Birth <span class="text-danger">*</span></label>
+                                            <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth" required aria-required="true" max="<?php echo date('Y-m-d'); ?>">
+                                            <div class="invalid-feedback">Please enter date of birth.</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Academic Information -->
+                                    <h5 class="mb-3 text-primary"><i class="bi bi-book-fill me-2"></i>Academic Information</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <label for="course" class="form-label fw-bold">Course <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="course" name="course" required aria-required="true">
+                                                <option value="" selected disabled>Select Course</option>
+                                                <option value="Computer Science">Computer Science</option>
+                                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                                <option value="Civil Engineering">Civil Engineering</option>
+                                                <option value="Information Technology">Information Technology</option>
+                                                <option value="Electronics Engineering">Electronics Engineering</option>
+                                            </select>
+                                            <div class="invalid-feedback">Please select a course.</div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="year" class="form-label fw-bold">Year <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="year" name="year" required aria-required="true">
+                                                <option value="" selected disabled>Select Year</option>
+                                                <option value="1">Year 1</option>
+                                                <option value="2">Year 2</option>
+                                                <option value="3">Year 3</option>
+                                                <option value="4">Year 4</option>
+                                            </select>
+                                            <div class="invalid-feedback">Please select year.</div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="photo" class="form-label fw-bold">Profile Photo</label>
+                                            <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+                                            <div class="form-text">Optional: Upload a profile photo</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Contact Information -->
+                                    <h5 class="mb-3 text-primary"><i class="bi bi-envelope-fill me-2"></i>Contact Information</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <label for="email" class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+                                            <input type="email" class="form-control" id="email" name="email" required aria-required="true" placeholder="student@university.edu">
+                                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="phone" class="form-label fw-bold">Phone <span class="text-danger">*</span></label>
+                                            <input type="tel"class="form-control id="phone"  pattern="[0-9]{10}" maxlength="10" required>
+                                            <div class="invalid-feedback">Please enter phone number.</div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="address" class="form-label fw-bold">Address <span class="text-danger">*</span></label>
+                                            <textarea class="form-control" id="address" name="address" rows="3" required aria-required="true" placeholder="Enter full address"></textarea>
+                                            <div class="invalid-feedback">Please enter address.</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Guardian Information -->
+                                    <h5 class="mb-3 text-primary"><i class="bi bi-person-badge-fill me-2"></i>Guardian Information</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <label for="guardianName" class="form-label fw-bold">Guardian Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="guardianName" name="guardianName" required aria-required="true" placeholder="Enter guardian's full name">
+                                            <div class="invalid-feedback">Please enter guardian's name.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="guardianPhone" class="form-label fw-bold">Guardian Phone <span class="text-danger">*</span></label>
+                                            <input type="tel" class="form-control" id="guardianPhone" name="guardianPhone" required aria-required="true" placeholder="555-0124">
+                                            <div class="invalid-feedback">Please enter guardian's phone number.</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-flex justify-content-end gap-3 pt-3 border-top">
+                                        <a href="students.html" class="btn btn-outline-secondary">
+                                            <i class="bi bi-x-circle me-2"></i>Cancel
+                                        </a>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-save-fill me-2"></i>Save Student
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-5" role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Brand & Description -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard-fill me-2"></i>Student Management System</h5>
+                        <p class="small">A comprehensive platform for managing student records, tracking attendance, and generating insightful reports. Built with modern web technologies for educational institutions.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Twitter" title="Follow us on Twitter"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" aria-label="Facebook" title="Follow us on Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="LinkedIn" title="Connect on LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" aria-label="GitHub" title="View on GitHub"><i class="bi bi-github"></i></a>
+                            <a href="#" aria-label="YouTube" title="Subscribe on YouTube"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="bi bi-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Students</a></li>
+                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Attendance</a></li>
+                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Reports</a></li>
+                        <li><a href="about-us.html"><i class="bi bi-chevron-right"></i> About Us</a></li>
+                        <li><a href="contact-us.html"><i class="bi bi-chevron-right"></i> Contact</a></li>
+                        <li><a href="faq.html"><i class="bi bi-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Features -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h6 class="fw-bold mb-3">Features</h6>
+                    <ul class="footer-links">
+                        <li><a href="addstudent.html"><i class="bi bi-chevron-right"></i> Add Students</a></li>
+                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Student Directory</a></li>
+                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Mark Attendance</a></li>
+                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Generate Reports</a></li>
+                        <li><a href="settings.html"><i class="bi bi-chevron-right"></i> Settings</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact & Newsletter -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="bi bi-envelope-fill"></i>
+                            <a href="mailto:info@sms.edu">info@sms.edu</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone-fill"></i>
+                            <a href="tel:+1234567890">+1 234 567 890</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>123 Education St, City, State 12345</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-fill"></i>
+                            <span>Mon-Fri: 8:00 AM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">&copy; <span id="currentYear">2024</span> Student Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#cookieModal">Cookie Policy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#accessibilityModal">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/storage.js"></script>
+    <script src="js/students.js"></script>
+</body>
+</html>

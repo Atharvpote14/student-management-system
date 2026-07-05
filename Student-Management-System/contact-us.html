@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Management System - Contact Us">
+    <title>Contact Us - Student Management System</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" aria-label="Main navigation" id="mainNavbar">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-mortarboard-fill me-2"></i>Student Management System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="students.html">
+                            <i class="bi bi-people-fill me-1"></i>Students
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="attendanceDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-calendar-check-fill me-1"></i>Attendance
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="attendanceDropdown">
+                            <li><a class="dropdown-item" href="attendance.html"><i class="bi bi-pencil-square me-2"></i>Mark Attendance</a></li>
+                            <li><a class="dropdown-item" href="attendance-report.html"><i class="bi bi-graph-up me-2"></i>Attendance Reports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="attendance.html#settings"><i class="bi bi-gear me-2"></i>Attendance Settings</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-file-earmark-bar-graph-fill me-1"></i>Reports
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+                            <li><a class="dropdown-item" href="attendance-report.html"><i class="bi bi-calendar-check me-2"></i>Attendance Report</a></li>
+                            <li><a class="dropdown-item" href="students.html?export=students"><i class="bi bi-people me-2"></i>Student List Export</a></li>
+                            <li><a class="dropdown-item" href="attendance.html?export=attendance"><i class="bi bi-calendar me-2"></i>Attendance Export</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about-us.html">
+                            <i class="bi bi-info-circle-fill me-1"></i>About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="contact-us.html">
+                            <i class="bi bi-envelope-fill me-1"></i>Contact
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">
+                            <i class="bi bi-question-circle-fill me-1"></i>FAQ
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Search Form -->
+                <form class="d-flex navbar-search me-3 me-lg-4" role="search" aria-label="Search">
+                    <i class="bi bi-search search-icon"></i>
+                    <input class="form-control" type="search" placeholder="Search students, courses..." aria-label="Search" id="navbarSearch">
+                </form>
+                
+                <!-- Right side items -->
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <!-- Theme Toggle -->
+                    <li class="nav-item">
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                            <i class="bi bi-moon-fill" id="themeIcon"></i>
+                        </button>
+                    </li>
+                    
+                    <!-- Settings/Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user-avatar bg-light text-primary d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <span class="d-none d-md-inline fw-medium">Profile</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end user-menu" aria-labelledby="userDropdown">
+                            <li>
+                                <div class="user-header d-flex align-items-center gap-3">
+                                    <div class="user-avatar">
+                                        <i class="bi bi-person-fill fs-4"></i>
+                                    </div>
+                                    <div class="user-info">
+                                        <h6 class="mb-0">Administrator</h6>
+                                        <small>admin@sms.edu</small>
+                                    </div>
+                                </div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="settings.html">
+                                    <i class="bi bi-gear-fill"></i> Settings
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="contact-us.html#profile">
+                                    <i class="bi bi-person-lines-fill"></i> Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="faq.html">
+                                    <i class="bi bi-question-circle"></i> Help & Support
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Quick Add Student Button -->
+                    <li class="nav-item">
+                        <a href="addstudent.html" class="btn btn-primary btn-sm ms-2">
+                            <i class="bi bi-person-plus-fill me-1"></i>
+                            <span class="d-none d-sm-inline">Add Student</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-5">
+        <!-- Page Header -->
+        <section class="bg-primary text-white py-5" aria-labelledby="page-heading">
+            <div class="container text-center">
+                <h1 id="page-heading" class="display-4 fw-bold mb-3">Contact Us</h1>
+                <p class="lead mb-0">Get in touch with our Team</p>
+            </div>
+        </section>
+
+        <!-- Contact Information & Form -->
+        <section class="py-5" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="row g-5">
+                    <!-- Company Information -->
+                    <div class="col-lg-5">
+                        <h2 id="contact-heading" class="h2 fw-bold mb-4 text-primary">Company Information</h2>
+                        <p class="text-muted mb-5">We'd love to hear from you. Whether you have questions about our Student Management System, need support, or want to provide feedback, our team is here to help.</p>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                    <i class="bi bi-envelope-fill fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Email Us</h5>
+                                    <a href="mailto:info@sms.edu" class="text-decoration-none text-muted">info@sms.edu</a>
+                                    <p class="text-muted small mb-0">support@sms.edu</p>
+                                </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                    <i class="bi bi-telephone-fill fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Call Us</h5>
+                                    <a href="tel:+1234567890" class="text-decoration-none text-muted">+1 234 567 890</a>
+                                    <p class="text-muted small mb-0">Mon-Fri, 9AM - 6PM EST</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                    <i class="bi bi-geo-alt-fill fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Visit Us</h5>
+                                    <address class="text-muted mb-0">
+                                        123 Education Street<br>
+                                        University District<br>
+                                        City, State 12345<br>
+                                        United States
+                                    </address>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="mt-4">
+                            <h5 class="fw-bold mb-3">Follow Us</h5>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="text-muted fs-5" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="text-muted fs-5" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                                <a href="#" class="text-muted fs-5" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                                <a href="#" class="text-muted fs-5" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="col-lg-7">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h3 class="h4 mb-0"><i class="bi bi-chat-fill me-2"></i>Send Us a Message</h3>
+                            </div>
+                            <div class="card-body p-4">
+                                <form id="contactForm" novalidate>
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label for="contactName" class="form-label fw-bold">Your Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="contactName" name="name" required aria-required="true" placeholder="Enter your name">
+                                            <div class="invalid-feedback">Please enter your name.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="contactEmail" class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
+                                            <input type="email" class="form-control" id="contactEmail" name="email" required aria-required="true" placeholder="your@email.com">
+                                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="contactSubject" class="form-label fw-bold">Subject <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="contactSubject" name="subject" required aria-required="true">
+                                            <option value="" selected disabled>Select a subject</option>
+                                            <option value="general">General Inquiry</option>
+                                            <option value="support">Technical Support</option>
+                                            <option value="feature">Feature Request</option>
+                                            <option value="bug">Bug Report</option>
+                                            <option value="feedback">Feedback</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a subject.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="contactMessage" class="form-label fw-bold">Message <span class="text-danger">*</span></label>
+                                        <textarea class="form-control" id="contactMessage" name="message" rows="5" required aria-required="true" placeholder="Enter your message here..."></textarea>
+                                        <div class="invalid-feedback">Please enter your message.</div>
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="bi bi-send-fill me-2"></i>Send Message
+                                        </button>
+                                    </div>
+                                </form>
+                                
+                                <!-- Success Message -->
+                                <div id="contactSuccess" class="alert alert-success d-none mt-3" role="alert">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    <strong>Message Sent Successfully!</strong>
+                                    <p class="mb-0 mt-2">Thank you for contacting us. We'll get back to you within 24 hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Office Hours -->
+        <section class="py-5 bg-light" aria-labelledby="hours-heading">
+            <div class="container">
+                <h2 id="hours-heading" class="h2 fw-bold text-center mb-5 text-primary">Office Hours</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-medium">Monday - Friday</td>
+                                                <td class="text-end">9:00 AM - 6:00 PM EST</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-medium">Saturday</td>
+                                                <td class="text-end">10:00 AM - 2:00 PM EST</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-medium">Sunday</td>
+                                                <td class="text-end text-muted">Closed</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-medium">Holidays</td>
+                                                <td class="text-end text-muted">Closed</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-muted small text-center mt-3 mb-0">Response time: Within 24 hours on business days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Placeholder -->
+        <section class="py-5" aria-labelledby="location-heading">
+            <div class="container">
+                <h2 id="location-heading" class="h2 fw-bold text-center mb-4 text-primary">Our Location</h2>
+                <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.200000000000!2d-74.000000!3d40.750000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec2a74e7a1b!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sus!4v1234567890" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Student Management System Office Location">
+                    </iframe>
+                </div>
+                <p class="text-muted text-center mt-3 small">123 Education Street, University District, City, State 12345</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-5" role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Brand & Description -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard-fill me-2"></i>Student Management System</h5>
+                        <p class="small">A comprehensive platform for managing student records, tracking attendance, and generating insightful reports. Built with modern web technologies for educational institutions.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Twitter" title="Follow us on Twitter"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" aria-label="Facebook" title="Follow us on Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="LinkedIn" title="Connect on LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" aria-label="GitHub" title="View on GitHub"><i class="bi bi-github"></i></a>
+                            <a href="#" aria-label="YouTube" title="Subscribe on YouTube"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="bi bi-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Students</a></li>
+                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Attendance</a></li>
+                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Reports</a></li>
+                        <li><a href="about-us.html"><i class="bi bi-chevron-right"></i> About Us</a></li>
+                        <li><a href="contact-us.html"><i class="bi bi-chevron-right"></i> Contact</a></li>
+                        <li><a href="faq.html"><i class="bi bi-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Features -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h6 class="fw-bold mb-3">Features</h6>
+                    <ul class="footer-links">
+                        <li><a href="addstudent.html"><i class="bi bi-chevron-right"></i> Add Students</a></li>
+                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Student Directory</a></li>
+                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Mark Attendance</a></li>
+                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Generate Reports</a></li>
+                        <li><a href="settings.html"><i class="bi bi-chevron-right"></i> Settings</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact & Newsletter -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="bi bi-envelope-fill"></i>
+                            <a href="mailto:info@sms.edu">info@sms.edu</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone-fill"></i>
+                            <a href="tel:+1234567890">+1 234 567 890</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>123 Education St, City, State 12345</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-fill"></i>
+                            <span>Mon-Fri: 8:00 AM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">&copy; <span id="currentYear">2024</span> Student Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#cookieModal">Cookie Policy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#accessibilityModal">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/storage.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+</html>
