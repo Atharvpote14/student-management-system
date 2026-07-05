@@ -1,482 +1,803 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Student Management System - About Us">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Management System - About Us" />
     <title>About Us - Student Management System</title>
     <!-- Bootstrap 5 CSS CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
     <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/contact.css">
-</head>
-<body>
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" aria-label="Main navigation" id="mainNavbar">
-        <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="index.html">
-                <i class="bi bi-mortarboard-fill me-2"></i>Student Management System
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">
-                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="students.html">
-                            <i class="bi bi-people-fill me-1"></i>Students
-                        </a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="attendanceDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-calendar-check-fill me-1"></i>Attendance
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="attendanceDropdown">
-                            <li><a class="dropdown-item" href="attendance.html"><i class="bi bi-pencil-square me-2"></i>Mark Attendance</a></li>
-                            <li><a class="dropdown-item" href="attendance-report.html"><i class="bi bi-graph-up me-2"></i>Attendance Reports</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="attendance.html#settings"><i class="bi bi-gear me-2"></i>Attendance Settings</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-file-earmark-bar-graph-fill me-1"></i>Reports
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
-                            <li><a class="dropdown-item" href="attendance-report.html"><i class="bi bi-calendar-check me-2"></i>Attendance Report</a></li>
-                            <li><a class="dropdown-item" href="students.html?export=students"><i class="bi bi-people me-2"></i>Student List Export</a></li>
-                            <li><a class="dropdown-item" href="attendance.html?export=attendance"><i class="bi bi-calendar me-2"></i>Attendance Export</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="about-us.html">
-                            <i class="bi bi-info-circle-fill me-1"></i>About
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="contact-us.html">
-                            <i class="bi bi-envelope-fill me-1"></i>Contact
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="faq.html">
-                            <i class="bi bi-question-circle-fill me-1"></i>FAQ
-                        </a>
-                    </li>
-                </ul>
-                
-                <!-- Search Form -->
-                <form class="d-flex navbar-search me-3 me-lg-4" role="search" aria-label="Search">
-                    <i class="bi bi-search search-icon"></i>
-                    <input class="form-control" type="search" placeholder="Search students, courses..." aria-label="Search" id="navbarSearch">
-                </form>
-                
-                <!-- Right side items -->
-                <ul class="navbar-nav ms-auto align-items-center gap-1">
-                    <!-- Theme Toggle -->
-                    <li class="nav-item">
-                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                            <i class="bi bi-moon-fill" id="themeIcon"></i>
-                        </button>
-                    </li>
-                    
-                    <!-- Settings/Profile Dropdown -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <div class="user-avatar bg-light text-primary d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
-                                <i class="bi bi-person-fill"></i>
-                            </div>
-                            <span class="d-none d-md-inline fw-medium">Profile</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end user-menu" aria-labelledby="userDropdown">
-                            <li>
-                                <div class="user-header d-flex align-items-center gap-3">
-                                    <div class="user-avatar">
-                                        <i class="bi bi-person-fill fs-4"></i>
-                                    </div>
-                                    <div class="user-info">
-                                        <h6 class="mb-0">Administrator</h6>
-                                        <small>admin@sms.edu</small>
-                                    </div>
-                                </div>
-                            </li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <a class="dropdown-item" href="settings.html">
-                                    <i class="bi bi-gear-fill"></i> Settings
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="contact-us.html#profile">
-                                    <i class="bi bi-person-lines-fill"></i> Profile
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="faq.html">
-                                    <i class="bi bi-question-circle"></i> Help & Support
-                                </a>
-                            </li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <a class="dropdown-item text-danger" href="#" id="logoutBtn">
-                                    <i class="bi bi-box-arrow-right"></i> Sign Out
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    
-                    <!-- Quick Add Student Button -->
-                    <li class="nav-item">
-                        <a href="addstudent.html" class="btn btn-primary btn-sm ms-2">
-                            <i class="bi bi-person-plus-fill me-1"></i>
-                            <span class="d-none d-sm-inline">Add Student</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+  </head>
+  <body>
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top"
+      aria-label="Main navigation"
+      id="mainNavbar"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <i class="bi bi-mortarboard-fill me-2"></i>Student Management System
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                <i class="bi bi-speedometer2 me-1"></i>Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="students.html">
+                <i class="bi bi-people-fill me-1"></i>Students
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="attendanceDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="bi bi-calendar-check-fill me-1"></i>Attendance
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="attendanceDropdown">
+                <li>
+                  <a class="dropdown-item" href="attendance.html"
+                    ><i class="bi bi-pencil-square me-2"></i>Mark Attendance</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="attendance-report.html"
+                    ><i class="bi bi-graph-up me-2"></i>Attendance Reports</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="attendance.html#settings"
+                    ><i class="bi bi-gear me-2"></i>Attendance Settings</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="reportsDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="bi bi-file-earmark-bar-graph-fill me-1"></i>Reports
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+                <li>
+                  <a class="dropdown-item" href="attendance-report.html"
+                    ><i class="bi bi-calendar-check me-2"></i>Attendance
+                    Report</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="students.html?export=students"
+                    ><i class="bi bi-people me-2"></i>Student List Export</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="attendance.html?export=attendance"
+                    ><i class="bi bi-calendar me-2"></i>Attendance Export</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="about-us.html"
+              >
+                <i class="bi bi-info-circle-fill me-1"></i>About
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact-us.html">
+                <i class="bi bi-envelope-fill me-1"></i>Contact
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="faq.html">
+                <i class="bi bi-question-circle-fill me-1"></i>FAQ
+              </a>
+            </li>
+          </ul>
+
+          <!-- Search Form -->
+          <form
+            class="d-flex navbar-search me-3 me-lg-4"
+            role="search"
+            aria-label="Search"
+          >
+            <i class="bi bi-search search-icon"></i>
+            <input
+              class="form-control"
+              type="search"
+              placeholder="Search students, courses..."
+              aria-label="Search"
+              id="navbarSearch"
+            />
+          </form>
+
+          <!-- Right side items -->
+          <ul class="navbar-nav ms-auto align-items-center gap-1">
+            <!-- Theme Toggle -->
+            <li class="nav-item">
+              <button
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Toggle dark mode"
+                title="Toggle dark mode"
+              >
+                <i class="bi bi-moon-fill" id="themeIcon"></i>
+              </button>
+            </li>
+
+            <!-- Settings/Profile Dropdown -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle d-flex align-items-center gap-2 px-3"
+                href="#"
+                id="userDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <div
+                  class="user-avatar bg-light text-primary d-flex align-items-center justify-content-center rounded-circle"
+                  style="width: 36px; height: 36px"
+                >
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <span class="d-none d-md-inline fw-medium">Profile</span>
+              </a>
+              <ul
+                class="dropdown-menu dropdown-menu-end user-menu"
+                aria-labelledby="userDropdown"
+              >
+                <li>
+                  <div class="user-header d-flex align-items-center gap-3">
+                    <div class="user-avatar">
+                      <i class="bi bi-person-fill fs-4"></i>
+                    </div>
+                    <div class="user-info">
+                      <h6 class="mb-0">Administrator</h6>
+                      <small>admin@sms.edu</small>
+                    </div>
+                  </div>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="settings.html">
+                    <i class="bi bi-gear-fill"></i> Settings
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="contact-us.html#profile">
+                    <i class="bi bi-person-lines-fill"></i> Profile
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="faq.html">
+                    <i class="bi bi-question-circle"></i> Help & Support
+                  </a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Quick Add Student Button -->
+            <li class="nav-item">
+              <a href="addstudent.html" class="btn btn-primary btn-sm ms-2">
+                <i class="bi bi-person-plus-fill me-1"></i>
+                <span class="d-none d-sm-inline">Add Student</span>
+              </a>
+            </li>
+          </ul>
         </div>
+      </div>
     </nav>
 
     <!-- Main Content -->
     <main class="pt-5">
-        <!-- Page Header -->
-        <section class="bg-primary text-white py-5" aria-labelledby="page-heading">
-            <div class="container text-center">
-                <h1 id="page-heading" class="display-4 fw-bold mb-3">About Us</h1>
-                <p class="lead mb-0">Learn more about our Student Management System</p>
-            </div>
-        </section>
+      <!-- Page Header -->
+      <section
+        class="bg-primary text-white py-5"
+        aria-labelledby="page-heading"
+      >
+        <div class="container text-center">
+          <h1 id="page-heading" class="display-4 fw-bold mb-3">About Us</h1>
+          <p class="lead mb-0">
+            Learn more about our Student Management System
+          </p>
+        </div>
+      </section>
 
-        <!-- About Project -->
-        <section class="py-5" aria-labelledby="about-heading">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 mb-4 mb-lg-0">
-                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=400&fit=crop" 
-                             alt="Students in classroom" 
-                             class="img-fluid rounded shadow">
-                    </div>
-                    <div class="col-lg-6">
-                        <h2 id="about-heading" class="h2 fw-bold mb-3 text-primary">About the Project</h2>
-                        <p class="lead text-muted mb-4">A simple, efficient, and user-friendly Student Management System built with modern web technologies.</p>
-                        <p class="mb-3">The Student Management System (SMS) is designed to help educational institutions manage their student records, track attendance, and generate reports with ease. Built using HTML5, CSS3, Bootstrap 5, and vanilla JavaScript, this system provides a clean and intuitive interface for administrators and teachers.</p>
-                        <p class="mb-3">Our goal is to simplify the administrative tasks involved in student management, allowing educators to focus more on teaching and less on paperwork. The system stores all data locally in the browser's localStorage, making it perfect for small institutions or individual teachers who need a lightweight solution without the complexity of database setup.</p>
-                        <p class="mb-0">Whether you're managing a small class or an entire department, SMS provides the essential tools you need to keep student information organized and accessible.</p>
-                    </div>
-                </div>
+      <!-- About Project -->
+      <section class="py-5" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+              <img
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=400&fit=crop"
+                alt="Students in classroom"
+                class="img-fluid rounded shadow"
+              />
             </div>
-        </section>
+            <div class="col-lg-6">
+              <h2 id="about-heading" class="h2 fw-bold mb-3 text-primary">
+                About the Project
+              </h2>
+              <p class="lead text-muted mb-4">
+                A simple, efficient, and user-friendly Student Management System
+                built with modern web technologies.
+              </p>
+              <p class="mb-3">
+                The Student Management System (SMS) is designed to help
+                educational institutions to manage their student records, track
+                attendance, and generate reports with ease. Built using HTML5,
+                CSS3, Bootstrap 5, and vanilla JavaScript, this system provides
+                a clean and intuitive interface for administrators and teachers.
+              </p>
+              <p class="mb-3">
+                Our goal is to simplify the administrative tasks involved in
+                student management, allowing educators to focus more on teaching
+                and less on paperwork. The system stores all data locally in the
+                browser's localStorage, making it perfect for small institutions
+                or individual teachers who need a lightweight solution without
+                the complexity of database setup.
+              </p>
+              <p class="mb-0">
+                Whether you're managing a small class or an entire department,
+                SMS provides the essential tools you need to keep student
+                information organized and accessible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <!-- Mission & Vision -->
-        <section class="py-5 bg-light" aria-labelledby="mission-vision-heading">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-6 mb-4 mb-lg-0">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-5">
-                                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
-                                    <i class="bi bi-bullseye" style="font-size: 2rem;"></i>
-                                </div>
-                                <h3 class="h4 fw-bold mb-3">Our Mission</h3>
-                                <p class="text-muted mb-0">To provide educational institutions with a simple, accessible, and effective tool for managing student information and attendance records, reducing administrative burden and improving data accuracy.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-5">
-                                <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
-                                    <i class="bi bi-eye-fill" style="font-size: 2rem;"></i>
-                                </div>
-                                <h3 class="h4 fw-bold mb-3">Our Vision</h3>
-                                <p class="text-muted mb-0">To become the go-to lightweight student management solution for educators worldwide, continuously evolving with user feedback while maintaining simplicity and reliability as core principles.</p>
-                            </div>
-                        </div>
-                    </div>
+      <!-- Mission & Vision -->
+      <section class="py-5 bg-light" aria-labelledby="mission-vision-heading">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-5">
+                  <div
+                    class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                    style="width: 80px; height: 80px"
+                  >
+                    <i class="bi bi-bullseye" style="font-size: 2rem"></i>
+                  </div>
+                  <h3 class="h4 fw-bold mb-3">Our Mission</h3>
+                  <p class="text-muted mb-0">
+                    To provide educational institutions with a simple,
+                    accessible, and effective tool for managing student
+                    information and attendance records, reducing administrative
+                    burden and improving data accuracy.
+                  </p>
                 </div>
+              </div>
             </div>
-        </section>
+            <div class="col-lg-6">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-5">
+                  <div
+                    class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                    style="width: 80px; height: 80px"
+                  >
+                    <i class="bi bi-eye-fill" style="font-size: 2rem"></i>
+                  </div>
+                  <h3 class="h4 fw-bold mb-3">Our Vision</h3>
+                  <p class="text-muted mb-0">
+                    To become the go-to lightweight student management solution
+                    for educators worldwide, continuously evolving with user
+                    feedback while maintaining simplicity and reliability as
+                    core principles.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <!-- Technologies Used -->
-        <section class="py-5" aria-labelledby="tech-heading">
-            <div class="container">
-                <h2 id="tech-heading" class="h2 fw-bold text-center mb-5 text-primary">Technologies Used</h2>
-                <div class="row g-4">
-                    <div class="col-md-3">
-                        <div class="card h-100 border-0 shadow-sm text-center p-4">
-                            <div class="card-body">
-                                <i class="bi bi-filetype-html text-primary" style="font-size: 3rem;"></i>
-                                <h4 class="fw-bold mt-3 mb-2">HTML5</h4>
-                                <p class="text-muted small mb-0">Semantic markup for structure and accessibility</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="card h-100 border-0 shadow-sm text-center p-4">
-                            <div class="card-body">
-                                <i class="bi bi-filetype-css text-danger" style="font-size: 3rem;"></i>
-                                <h4 class="fw-bold mt-3 mb-2">CSS3</h4>
-                                <p class="text-muted small mb-0">Modern styling with Flexbox, Grid, and animations</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="card h-100 border-0 shadow-sm text-center p-4">
-                            <div class="card-body">
-                                <i class="bi bi-bootstrap-fill text-purple" style="font-size: 3rem;"></i>
-                                <h4 class="fw-bold mt-3 mb-2">Bootstrap 5</h4>
-                                <p class="text-muted small mb-0">Responsive components and utility classes</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="card h-100 border-0 shadow-sm text-center p-4">
-                            <div class="card-body">
-                                <i class="bi bi-filetype-js text-warning" style="font-size: 3rem;"></i>
-                                <h4 class="fw-bold mt-3 mb-2">Vanilla JS</h4>
-                                <p class="text-muted small mb-0">ES6 basics for interactivity and data handling</p>
-                            </div>
-                        </div>
-                    </div>
+      <!-- Technologies Used -->
+      <section class="py-5" aria-labelledby="tech-heading">
+        <div class="container">
+          <h2
+            id="tech-heading"
+            class="h2 fw-bold text-center mb-5 text-primary"
+          >
+            Technologies Used
+          </h2>
+          <div class="row g-4">
+            <div class="col-md-3">
+              <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                  <i
+                    class="bi bi-filetype-html text-primary"
+                    style="font-size: 3rem"
+                  ></i>
+                  <h4 class="fw-bold mt-3 mb-2">HTML5</h4>
+                  <p class="text-muted small mb-0">
+                    Semantic markup for structure and accessibility
+                  </p>
                 </div>
-                <div class="row g-4 mt-4">
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm text-center p-4">
-                            <div class="card-body">
-                                <i class="bi bi-hdd-stack text-info" style="font-size: 3rem;"></i>
-                                <h4 class="fw-bold mt-3 mb-2">Local Storage</h4>
-                                <p class="text-muted small mb-0">Client-side data persistence without database</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm text-center p-4">
-                            <div class="card-body">
-                                <i class="bi bi-fonts text-secondary" style="font-size: 3rem;"></i>
-                                <h4 class="fw-bold mt-3 mb-2">Bootstrap Icons</h4>
-                                <p class="text-muted small mb-0">Beautiful SVG icons for UI enhancement</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm text-center p-4">
-                            <div class="card-body">
-                                <i class="bi bi-phone text-success" style="font-size: 3rem;"></i>
-                                <h4 class="fw-bold mt-3 mb-2">Responsive Design</h4>
-                                <p class="text-muted small mb-0">Works on mobile, tablet, and desktop</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+              </div>
             </div>
-        </section>
+            <div class="col-md-3">
+              <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                  <i
+                    class="bi bi-filetype-css text-danger"
+                    style="font-size: 3rem"
+                  ></i>
+                  <h4 class="fw-bold mt-3 mb-2">CSS3</h4>
+                  <p class="text-muted small mb-0">
+                    Modern styling with Flexbox, Grid, and animations
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                  <i
+                    class="bi bi-bootstrap-fill text-purple"
+                    style="font-size: 3rem"
+                  ></i>
+                  <h4 class="fw-bold mt-3 mb-2">Bootstrap 5</h4>
+                  <p class="text-muted small mb-0">
+                    Responsive components and utility classes
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                  <i
+                    class="bi bi-filetype-js text-warning"
+                    style="font-size: 3rem"
+                  ></i>
+                  <h4 class="fw-bold mt-3 mb-2">Vanilla JS</h4>
+                  <p class="text-muted small mb-0">
+                    ES6 basics for interactivity and data handling
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-4 mt-4">
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                  <i
+                    class="bi bi-hdd-stack text-info"
+                    style="font-size: 3rem"
+                  ></i>
+                  <h4 class="fw-bold mt-3 mb-2">Local Storage</h4>
+                  <p class="text-muted small mb-0">
+                    Client-side data persistence without database
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                  <i
+                    class="bi bi-fonts text-secondary"
+                    style="font-size: 3rem"
+                  ></i>
+                  <h4 class="fw-bold mt-3 mb-2">Bootstrap Icons</h4>
+                  <p class="text-muted small mb-0">
+                    Beautiful SVG icons for UI enhancement
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                  <i
+                    class="bi bi-phone text-success"
+                    style="font-size: 3rem"
+                  ></i>
+                  <h4 class="fw-bold mt-3 mb-2">Responsive Design</h4>
+                  <p class="text-muted small mb-0">
+                    Works on mobile, tablet, and desktop
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <!-- Features -->
-        <section class="py-5 bg-light" aria-labelledby="features-heading">
-            <div class="container">
-                <h2 id="features-heading" class="h2 fw-bold text-center mb-5 text-primary">Key Features</h2>
-                <div class="row g-4">
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
-                                    <i class="bi bi-people-fill" style="font-size: 1.5rem;"></i>
-                                </div>
-                                <h4 class="fw-bold mb-2">Student Management</h4>
-                                <p class="text-muted small mb-0">Add, edit, view, and delete student records with comprehensive information fields.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
-                                    <i class="bi bi-clipboard-check-fill" style="font-size: 1.5rem;"></i>
-                                </div>
-                                <h4 class="fw-bold mb-2">Attendance Tracking</h4>
-                                <p class="text-muted small mb-0">Mark daily attendance with present/absent options and save records by date.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <div class="bg-info bg-opacity-10 text-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
-                                    <i class="bi bi-bar-chart-fill" style="font-size: 1.5rem;"></i>
-                                </div>
-                                <h4 class="fw-bold mb-2">Reports & Analytics</h4>
-                                <p class="text-muted small mb-0">Generate attendance reports with percentages, search, and filter capabilities.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
-                                    <i class="bi bi-search" style="font-size: 1.5rem;"></i>
-                                </div>
-                                <h4 class="fw-bold mb-2">Search & Filter</h4>
-                                <p class="text-muted small mb-0">Find students quickly with real-time search and multiple filter options.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
-                                    <i class="bi bi-moon-fill" style="font-size: 1.5rem;"></i>
-                                </div>
-                                <h4 class="fw-bold mb-2">Dark/Light Mode</h4>
-                                <p class="text-muted small mb-0">Toggle between dark and light themes with persistent preference storage.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <div class="bg-secondary bg-opacity-10 text-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
-                                    <i class="bi bi-arrow-clockwise" style="font-size: 1.5rem;"></i>
-                                </div>
-                                <h4 class="fw-bold mb-2">Data Reset</h4>
-                                <p class="text-muted small mb-0">Option to reset all data with confirmation for testing or fresh starts.</p>
-                            </div>
-                        </div>
-                    </div>
+      <!-- Features -->
+      <section class="py-5 bg-light" aria-labelledby="features-heading">
+        <div class="container">
+          <h2
+            id="features-heading"
+            class="h2 fw-bold text-center mb-5 text-primary"
+          >
+            Key Features
+          </h2>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div
+                    class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i class="bi bi-people-fill" style="font-size: 1.5rem"></i>
+                  </div>
+                  <h4 class="fw-bold mb-2">Student Management</h4>
+                  <p class="text-muted small mb-0">
+                    Add, edit, view, and delete student records with
+                    comprehensive information fields.
+                  </p>
                 </div>
+              </div>
             </div>
-        </section>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div
+                    class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i
+                      class="bi bi-clipboard-check-fill"
+                      style="font-size: 1.5rem"
+                    ></i>
+                  </div>
+                  <h4 class="fw-bold mb-2">Attendance Tracking</h4>
+                  <p class="text-muted small mb-0">
+                    Mark daily attendance with present/absent options and save
+                    records by date.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div
+                    class="bg-info bg-opacity-10 text-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i
+                      class="bi bi-bar-chart-fill"
+                      style="font-size: 1.5rem"
+                    ></i>
+                  </div>
+                  <h4 class="fw-bold mb-2">Reports & Analytics</h4>
+                  <p class="text-muted small mb-0">
+                    Generate attendance reports with percentages, search, and
+                    filter capabilities.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div
+                    class="bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i class="bi bi-search" style="font-size: 1.5rem"></i>
+                  </div>
+                  <h4 class="fw-bold mb-2">Search & Filter</h4>
+                  <p class="text-muted small mb-0">
+                    Find students quickly with real-time search and multiple
+                    filter options.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div
+                    class="bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i class="bi bi-moon-fill" style="font-size: 1.5rem"></i>
+                  </div>
+                  <h4 class="fw-bold mb-2">Dark/Light Mode</h4>
+                  <p class="text-muted small mb-0">
+                    Toggle between dark and light themes with persistent
+                    preference storage.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div
+                    class="bg-secondary bg-opacity-10 text-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i
+                      class="bi bi-arrow-clockwise"
+                      style="font-size: 1.5rem"
+                    ></i>
+                  </div>
+                  <h4 class="fw-bold mb-2">Data Reset</h4>
+                  <p class="text-muted small mb-0">
+                    Option to reset all data with confirmation for testing and
+                    fresh starts.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <!-- Team/Developer Info -->
-        <section class="py-5" aria-labelledby="team-heading">
-            <div class="container">
-                <h2 id="team-heading" class="h2 fw-bold text-center mb-5 text-primary">Project Information</h2>
-                <div class="row justify-content-center">
-                    <div class="col-md-8">
-                        <div class="card border-0 shadow-sm">
-                            <div class="card-body p-5 text-center">
-                                <h3 class="fw-bold mb-3">Student Management System</h3>
-                                <p class="text-muted mb-4">Version 1.0.0</p>
-                                <div class="row g-3 text-center">
-                                    <div class="col-4">
-                                        <div class="p-3 bg-light rounded">
-                                            <div class="fw-bold fs-4 text-primary">5+</div>
-                                            <div class="text-muted small">Pages</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-4">
-                                        <div class="p-3 bg-light rounded">
-                                            <div class="fw-bold fs-4 text-success">10+</div>
-                                            <div class="text-muted small">Features</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-4">
-                                        <div class="p-3 bg-light rounded">
-                                            <div class="fw-bold fs-4 text-info">100%</div>
-                                            <div class="text-muted small">Client-Side</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="text-muted small mt-4 mb-0">Built for educational purposes using vanilla web technologies</p>
-                            </div>
-                        </div>
+      <!-- Team/Developer Info -->
+      <section class="py-5" aria-labelledby="team-heading">
+        <div class="container">
+          <h2
+            id="team-heading"
+            class="h2 fw-bold text-center mb-5 text-primary"
+          >
+            Project Information
+          </h2>
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="card border-0 shadow-sm">
+                <div class="card-body p-5 text-center">
+                  <h3 class="fw-bold mb-3">Student Management System</h3>
+                  <p class="text-muted mb-4">Version 1.0.0</p>
+                  <div class="row g-3 text-center">
+                    <div class="col-4">
+                      <div class="p-3 bg-light rounded">
+                        <div class="fw-bold fs-4 text-primary">5+</div>
+                        <div class="text-muted small">Pages</div>
+                      </div>
                     </div>
+                    <div class="col-4">
+                      <div class="p-3 bg-light rounded">
+                        <div class="fw-bold fs-4 text-success">10+</div>
+                        <div class="text-muted small">Features</div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="p-3 bg-light rounded">
+                        <div class="fw-bold fs-4 text-info">100%</div>
+                        <div class="text-muted small">Client-Side</div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-muted small mt-4 mb-0">
+                    Built for educational purposes using vanilla web
+                    technologies
+                  </p>
                 </div>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
     <footer class="footer py-5" role="contentinfo">
-        <div class="container">
-            <div class="row g-4">
-                <!-- Brand & Description -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="footer-brand">
-                        <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard-fill me-2"></i>Student Management System</h5>
-                        <p class="small">A comprehensive platform for managing student records, tracking attendance, and generating insightful reports. Built with modern web technologies for educational institutions.</p>
-                        <div class="social-links">
-                            <a href="#" aria-label="Twitter" title="Follow us on Twitter"><i class="bi bi-twitter-x"></i></a>
-                            <a href="#" aria-label="Facebook" title="Follow us on Facebook"><i class="bi bi-facebook"></i></a>
-                            <a href="#" aria-label="LinkedIn" title="Connect on LinkedIn"><i class="bi bi-linkedin"></i></a>
-                            <a href="#" aria-label="GitHub" title="View on GitHub"><i class="bi bi-github"></i></a>
-                            <a href="#" aria-label="YouTube" title="Subscribe on YouTube"><i class="bi bi-youtube"></i></a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Quick Links -->
-                <div class="col-lg-2 col-md-4 col-6">
-                    <h6 class="fw-bold mb-3">Quick Links</h6>
-                    <ul class="footer-links">
-                        <li><a href="index.html"><i class="bi bi-chevron-right"></i> Dashboard</a></li>
-                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Students</a></li>
-                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Attendance</a></li>
-                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Reports</a></li>
-                        <li><a href="about-us.html"><i class="bi bi-chevron-right"></i> About Us</a></li>
-                        <li><a href="contact-us.html"><i class="bi bi-chevron-right"></i> Contact</a></li>
-                        <li><a href="faq.html"><i class="bi bi-chevron-right"></i> FAQ</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Features -->
-                <div class="col-lg-2 col-md-4 col-6">
-                    <h6 class="fw-bold mb-3">Features</h6>
-                    <ul class="footer-links">
-                        <li><a href="addstudent.html"><i class="bi bi-chevron-right"></i> Add Students</a></li>
-                        <li><a href="students.html"><i class="bi bi-chevron-right"></i> Student Directory</a></li>
-                        <li><a href="attendance.html"><i class="bi bi-chevron-right"></i> Mark Attendance</a></li>
-                        <li><a href="attendance-report.html"><i class="bi bi-chevron-right"></i> Generate Reports</a></li>
-                        <li><a href="settings.html"><i class="bi bi-chevron-right"></i> Settings</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Contact & Newsletter -->
-                <div class="col-lg-2 col-md-6">
-                    <h6 class="fw-bold mb-3">Contact Us</h6>
-                    <ul class="contact-info">
-                        <li>
-                            <i class="bi bi-envelope-fill"></i>
-                            <a href="mailto:info@sms.edu">info@sms.edu</a>
-                        </li>
-                        <li>
-                            <i class="bi bi-telephone-fill"></i>
-                            <a href="tel:+1234567890">+1 234 567 890</a>
-                        </li>
-                        <li>
-                            <i class="bi bi-geo-alt-fill"></i>
-                            <span>123 Education St, City, State 12345</span>
-                        </li>
-                        <li>
-                            <i class="bi bi-clock-fill"></i>
-                            <span>Mon-Fri: 8:00 AM - 6:00 PM</span>
-                        </li>
-                    </ul>
-                </div>
+      <div class="container">
+        <div class="row g-4">
+          <!-- Brand & Description -->
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-brand">
+              <h5 class="fw-bold mb-3">
+                <i class="bi bi-mortarboard-fill me-2"></i>Student Management
+                System
+              </h5>
+              <p class="small">
+                A comprehensive platform for managing student records, tracking
+                attendance, and generating insightful reports. Built with modern
+                web technologies for educational institutions.
+              </p>
+              <div class="social-links">
+                <a href="#" aria-label="Twitter" title="Follow us on Twitter"
+                  ><i class="bi bi-twitter-x"></i
+                ></a>
+                <a href="#" aria-label="Facebook" title="Follow us on Facebook"
+                  ><i class="bi bi-facebook"></i
+                ></a>
+                <a href="#" aria-label="LinkedIn" title="Connect on LinkedIn"
+                  ><i class="bi bi-linkedin"></i
+                ></a>
+                <a href="#" aria-label="GitHub" title="View on GitHub"
+                  ><i class="bi bi-github"></i
+                ></a>
+                <a href="#" aria-label="YouTube" title="Subscribe on YouTube"
+                  ><i class="bi bi-youtube"></i
+                ></a>
+              </div>
             </div>
-            
-            <!-- Footer Bottom -->
-            <div class="footer-bottom row align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <p class="mb-0">&copy; <span id="currentYear">2024</span> Student Management System. All rights reserved.</p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <ul class="footer-bottom-links">
-                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a></li>
-                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a></li>
-                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#cookieModal">Cookie Policy</a></li>
-                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#accessibilityModal">Accessibility</a></li>
-                    </ul>
-                </div>
-            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-4 col-6">
+            <h6 class="fw-bold mb-3">Quick Links</h6>
+            <ul class="footer-links">
+              <li>
+                <a href="index.html"
+                  ><i class="bi bi-chevron-right"></i> Dashboard</a
+                >
+              </li>
+              <li>
+                <a href="students.html"
+                  ><i class="bi bi-chevron-right"></i> Students</a
+                >
+              </li>
+              <li>
+                <a href="attendance.html"
+                  ><i class="bi bi-chevron-right"></i> Attendance</a
+                >
+              </li>
+              <li>
+                <a href="attendance-report.html"
+                  ><i class="bi bi-chevron-right"></i> Reports</a
+                >
+              </li>
+              <li>
+                <a href="about-us.html"
+                  ><i class="bi bi-chevron-right"></i> About Us</a
+                >
+              </li>
+              <li>
+                <a href="contact-us.html"
+                  ><i class="bi bi-chevron-right"></i> Contact</a
+                >
+              </li>
+              <li>
+                <a href="faq.html"><i class="bi bi-chevron-right"></i> FAQ</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Features -->
+          <div class="col-lg-2 col-md-4 col-6">
+            <h6 class="fw-bold mb-3">Features</h6>
+            <ul class="footer-links">
+              <li>
+                <a href="addstudent.html"
+                  ><i class="bi bi-chevron-right"></i> Add Students</a
+                >
+              </li>
+              <li>
+                <a href="students.html"
+                  ><i class="bi bi-chevron-right"></i> Student Directory</a
+                >
+              </li>
+              <li>
+                <a href="attendance.html"
+                  ><i class="bi bi-chevron-right"></i> Mark Attendance</a
+                >
+              </li>
+              <li>
+                <a href="attendance-report.html"
+                  ><i class="bi bi-chevron-right"></i> Generate Reports</a
+                >
+              </li>
+              <li>
+                <a href="settings.html"
+                  ><i class="bi bi-chevron-right"></i> Settings</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact & Newsletter -->
+          <div class="col-lg-2 col-md-6">
+            <h6 class="fw-bold mb-3">Contact Us</h6>
+            <ul class="contact-info">
+              <li>
+                <i class="bi bi-envelope-fill"></i>
+                <a href="mailto:info@sms.edu">info@sms.edu</a>
+              </li>
+              <li>
+                <i class="bi bi-telephone-fill"></i>
+                <a href="tel:+1234567890">+1 234 567 890</a>
+              </li>
+              <li>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>123 Education St, City, State 12345</span>
+              </li>
+              <li>
+                <i class="bi bi-clock-fill"></i>
+                <span>Mon-Fri: 8:00 AM - 6:00 PM</span>
+              </li>
+            </ul>
+          </div>
         </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom row align-items-center">
+          <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+            <p class="mb-0">
+              &copy; <span id="currentYear">2024</span> Student Management
+              System. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <ul class="footer-bottom-links">
+              <li>
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#privacyModal"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#cookieModal"
+                  >Cookie Policy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#accessibilityModal"
+                  >Accessibility</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </footer>
 
     <!-- Bootstrap 5 JS Bundle CDN -->
@@ -484,5 +805,5 @@
     <!-- Custom JS -->
     <script src="js/storage.js"></script>
     <script src="js/contact.js"></script>
-</body>
+  </body>
 </html>
